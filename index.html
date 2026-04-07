@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>통합 개발 방법론 v2.0</title>
+<style>
+  :root {
+    --navy: #112240;
+    --navy-dark: #0B1A2B;
+    --gold: #C5A869;
+    --gray: #E5E7EB;
+    --gray-dark: #6B7280;
+    --green: #10B981;
+    --blue: #3B82F6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Inter', 'Noto Sans KR', sans-serif; background: #F8FAFC; color: #1F2937; line-height:1.6; }
+  .header { background: var(--navy-dark); color: #fff; padding: 40px 32px; text-align: center; border-bottom: 4px solid var(--gold); }
+  .header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  .header h1 span { color: var(--gold); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
+  .section { margin-bottom: 48px; }
+  .section-title { font-size: 1.3rem; font-weight: 700; color: var(--navy); border-left: 4px solid var(--gold); padding-left: 12px; margin-bottom: 20px; }
+  .phase-flow { display: flex; flex-direction: column; gap: 4px; }
+  .phase-row { display: grid; grid-template-columns: 60px 1fr 140px 160px; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--gray); border-radius: 10px; padding: 14px 20px; }
+  .phase-num { width: 44px; height: 44px; background: var(--navy); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+  .phase-name { font-weight: 700; font-size: 1rem; }
+  .phase-name small { display: block; color: var(--gray-dark); font-weight: 400; font-size: 0.8rem; margin-top: 2px; }
+  .phase-time { background: #EFF6FF; color: var(--blue); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; text-align: center; }
+  .phase-output { background: #F0FDF4; color: #166534; border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; font-weight: 600; font-family: 'Courier New', monospace; }
+  .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .model-card { background: #fff; border: 1px solid var(--gray); border-radius: 12px; padding: 20px; }
+  .model-card .role { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+  .model-card .name { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+  .model-card .desc { font-size: 0.82rem; color: var(--gray-dark); }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  th { background: var(--navy); color: #fff; padding: 12px 16px; text-align: left; font-size: 0.85rem; font-weight: 600; }
+  td { padding: 11px 16px; font-size: 0.85rem; border-bottom: 1px solid var(--gray); }
+  tr:nth-child(even) td { background: #F9FAFB; }
+  pre { background: var(--navy-dark); color: #E2E8F0; border-radius: 8px; padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 0.82rem; overflow-x: auto; }
+  .artifact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .artifact-card { background: var(--navy-dark); color: #fff; border-radius: 12px; padding: 20px; }
+  .artifact-card h4 { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .artifact-card p { font-size: 0.82rem; color: #94A3B8; }
+  @media (max-width: 768px) {
+    .phase-row { grid-template-columns: 44px 1fr; }
+    .phase-time, .phase-output { display: none; }
+    .header h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>통합 개발 방법론 <span>v2.0</span></h1>
+  <p>Universal Dev Methodology — 어떤 프로젝트에도 재사용 가능한 범용 구조</p>
+</div>
+
+<div class="container">
+  <div class="section">
+    <div class="section-title">📐 8 PHASE 전체 구조</div>
+    <div class="phase-flow">
+      <div class="phase-row">
+        <div class="phase-num">1</div>
+        <div class="phase-name">목표 정의 & 문제 구조화<small>Goals / Non-goals 합의</small></div>
+        <div class="phase-time">⏱ ~2일</div>
+        <div class="phase-output">tech_spec.md</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">2</div>
+        <div class="phase-name">요구사항 분석 & 기능 분해<small>마일스톤으로 분할</small></div>
+        <div class="phase-time">⏱ ~3시간</div>
+        <div class="phase-output">plan.md</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">3</div>
+        <div class="phase-name">시스템 아키텍처 설계<small>데이터 흐름 / API / ERD</small></div>
+        <div class="phase-time">⏱ ~1일</div>
+        <div class="phase-output">architecture.md</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">4</div>
+        <div class="phase-name">개발 환경 & 인프라 세팅<small>Docker / .env / Makefile</small></div>
+        <div class="phase-time">⏱ ~2시간</div>
+        <div class="phase-output">docker-compose.yml</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">5</div>
+        <div class="phase-name">모듈 단위 개발 (Agent TDD)<small>"go" → 테스트 → 구현 → 커밋</small></div>
+        <div class="phase-time">⏱ 세션 단위</div>
+        <div class="phase-output">plan.md [x] 누적</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">6</div>
+        <div class="phase-name">테스트 & 검증<small>증거 없으면 완료 아님</small></div>
+        <div class="phase-time">⏱ Phase당 1회</div>
+        <div class="phase-output">VERIFICATION.md</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">7</div>
+        <div class="phase-name">배포 & 운영<small>무료 우선 4단계 에스컬레이션</small></div>
+        <div class="phase-time">⏱ ~1시간</div>
+        <div class="phase-output">Live URL</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-num">8</div>
+        <div class="phase-name">유지보수 & 자동화 고도화<small>실패 → 기록 → 다음 세션 반영</small></div>
+        <div class="phase-time">⏱ 상시</div>
+        <div class="phase-output">LessonsLearned.md</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🤖 모델별 역할 분배</div>
+    <div class="model-grid">
+      <div class="model-card">
+        <div class="role">ANCHOR</div>
+        <div class="name">GPT-4o</div>
+        <div class="desc">Tech Spec 기준 문서 작성. 종합 분석력.</div>
+      </div>
+      <div class="model-card">
+        <div class="role">REVIEWER</div>
+        <div class="name">Gemini Pro</div>
+        <div class="desc">비판적 교차 검증. Phase 5 피드백.</div>
+      </div>
+      <div class="model-card">
+        <div class="role">MAIN CODER</div>
+        <div class="name">Claude Sonnet</div>
+        <div class="desc">Phase 5 구현 메인. 긴 코드 강점.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📦 핵심 산출물</div>
+    <div class="artifact-grid">
+      <div class="artifact-card">
+        <h4>tech_spec.md</h4>
+        <p>Goals, Non-goals, Requirements. 모든 구현의 기준.</p>
+      </div>
+      <div class="artifact-card">
+        <h4>plan.md</h4>
+        <p>마일스톤 체크리스트. 진행 추적.</p>
+      </div>
+      <div class="artifact-card">
+        <h4>CLAUDE.md</h4>
+        <p>AI 행동 규칙. 세션 시작 시 로드.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 32px; color: #94A3B8; font-size: 0.8rem;">
+    Universal Dev Methodology v2.0 | 2026-04-07
+  </div>
+</div>
+
+</body>
+</html>
